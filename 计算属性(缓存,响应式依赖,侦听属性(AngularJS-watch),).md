@@ -1,4 +1,4 @@
-1. 计算属性(缓存,响应式依赖,侦听属性(AngularJS watch),)
+# 1. 计算属性(缓存,响应式依赖,侦听属性(AngularJS watch),)
 ```
 <div id="example">
   <p>Original message: "{{ message }}"</p>
@@ -21,8 +21,8 @@ var vm = new Vue({
 ```
 vm.reversedMessage 依赖于 vm.message，因此当 vm.message 发生改变时，所有依赖 vm.reversedMessage 的绑定也会更新。<br/>
 **计算属性缓存 vs 方法**<br/>
-计算属性是基于它们的响应式依赖进行缓存的。只在相关响应式依赖发生改变时它们才会重新求值。这就意味着只要 message 还没有发生改变，多次访问 reversedMessage 计算属性会立即返回之前的计算结果，而不必再次执行函数。
-2. *计算属性的 setter*<br/>
+计算属性是基于它们的响应式依赖进行缓存的。只在相关响应式依赖发生改变时它们才会重新求值。这就意味着只要 message 还没有发生改变，多次访问 reversedMessage 计算属性会立即返回之前的计算结果，而不必再次执行函数。<br/>
+# 2. 计算属性的 setter<br/>
 ```js
 computed: {
   fullName: {
@@ -39,8 +39,8 @@ computed: {
   }
 }
 ```
-现在再运行 vm.fullName = 'John Doe' 时，setter 会被调用，vm.firstName 和 vm.lastName 也会相应地被更新。
-**3. watch使用场景**
+现在再运行 vm.fullName = 'John Doe' 时，setter 会被调用，vm.firstName 和 vm.lastName 也会相应地被更新。<br/>
+# 3. watch使用场景<br/>
 watch 选项提供了一个更通用的方法，来响应数据的变化。当需要在数据变化时执行异步或开销较大的操作时，这个方式是最有用的。<br/>
 ```js
 <div id="watch-example">
